@@ -1,0 +1,149 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-terracotta: var(--terracotta);
+  --color-sand: var(--sand);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Warm desert sand & earthy foundation */
+  --background: oklch(0.985 0.012 75);
+  --foreground: oklch(0.24 0.035 50);
+
+  --card: oklch(0.995 0.008 75);
+  --card-foreground: oklch(0.24 0.035 50);
+
+  --popover: oklch(0.995 0.008 75);
+  --popover-foreground: oklch(0.24 0.035 50);
+
+  /* Deep Moroccan earth / espresso brown */
+  --primary: oklch(0.28 0.045 50);
+  --primary-foreground: oklch(0.985 0.015 80);
+
+  /* Soft warm sand */
+  --secondary: oklch(0.94 0.02 75);
+  --secondary-foreground: oklch(0.32 0.04 50);
+
+  --muted: oklch(0.93 0.018 75);
+  --muted-foreground: oklch(0.52 0.03 55);
+
+  /* Warm amber gold CTA from the inspiration image */
+  --accent: oklch(0.74 0.16 75);
+  --accent-foreground: oklch(0.22 0.04 50);
+
+  /* Moroccan earth tones */
+  --gold: oklch(0.74 0.16 75);
+  --terracotta: oklch(0.58 0.17 45);
+  --sand: oklch(0.94 0.025 78);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+
+  --border: oklch(0.88 0.025 75);
+  --input: oklch(0.88 0.025 75);
+  --ring: oklch(0.74 0.16 75);
+}
+
+.dark {
+  --background: oklch(0.18 0.03 50);
+  --foreground: oklch(0.96 0.015 80);
+
+  --card: oklch(0.22 0.035 50);
+  --card-foreground: oklch(0.96 0.015 80);
+
+  --popover: oklch(0.22 0.035 50);
+  --popover-foreground: oklch(0.96 0.015 80);
+
+  --primary: oklch(0.94 0.02 75);
+  --primary-foreground: oklch(0.22 0.04 50);
+
+  --secondary: oklch(0.28 0.04 50);
+  --secondary-foreground: oklch(0.96 0.015 80);
+
+  --muted: oklch(0.26 0.035 50);
+  --muted-foreground: oklch(0.72 0.02 75);
+
+  --accent: oklch(0.75 0.16 75);
+  --accent-foreground: oklch(0.2 0.04 50);
+
+  --gold: oklch(0.75 0.16 75);
+  --terracotta: oklch(0.65 0.18 45);
+  --sand: oklch(0.3 0.035 55);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+
+  --border: oklch(0.32 0.03 50);
+  --input: oklch(0.32 0.03 50);
+  --ring: oklch(0.75 0.16 75);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+}
+
+/* Infinite partner-logo marquee — moves left at a calm, premium pace */
+@keyframes partner-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-partner-marquee {
+  animation: partner-marquee 35s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-partner-marquee {
+    animation: none;
+  }
+}
